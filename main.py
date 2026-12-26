@@ -1,19 +1,25 @@
-"""What an empty coffee cup would text you; writes entry.txt."""
+"""Empty coffee cup text at 3 PM; writes entry.txt."""
+
 import os
 
-LINE = "it's me. your mug. empty since noon. i've seen things (the inside of this desk). refill me or i start telling people about the 9am 'quick call'."
+TEXT = (
+    "hi. it's your mug. empty since noon, dramatic since 2:47. "
+    "refill me by 3:05 or i tell the office what your 9am 'quick call' really was."
+)
 
-def main():
+
+def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        target = "/output/entry.txt"
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE)
-    print(len(LINE))
+        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+    print(len(TEXT))
+
 
 if __name__ == "__main__":
     main()
